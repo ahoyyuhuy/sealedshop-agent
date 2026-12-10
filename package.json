@@ -1,0 +1,1 @@
+{"name":"sealedshop-agent","version":"1.0.0","type":"module","private":true,"scripts":{"test":"node --test test/*.test.mjs","start":"node src/server.mjs"},"dependencies":{"@terminal3/t3n-sdk":"latest"}}

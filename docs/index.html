@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SealedShop Agent — Terminal 3</title><style>
+body{font-family:system-ui;margin:0;background:#0b1020;color:#e8ecf8}main{max-width:860px;margin:auto;padding:40px 20px}
+.card{background:#151c33;border:1px solid #26325a;border-radius:16px;padding:20px;margin:16px 0}code{color:#7ee2b8;word-break:break-all}
+.badge{display:inline-block;background:#123524;color:#7ee2b8;padding:4px 10px;border-radius:99px;font-size:13px}
+button{background:#2f6fed;color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer}</style></head><body><main>
+<span class="badge">Terminal 3 · T3N ADK · privacy-preserving agent</span>
+<h1>SealedShop Agent</h1><p>An AI agent for small shops that works with customer orders <b>without ever seeing raw PII</b>.
+Names, phones, addresses and payment refs stay sealed; the agent only sends placeholders like
+<code>{{customer.phone}}</code> and asks yes/no questions. With a T3N API key, the T3 Network TEE fills
+placeholders inside the enclave after checking the owner's delegation grant.</p>
+<div class="card"><h3>What the agent sees</h3><code id="msg">loading…</code>
+<p>Paid? <b id="paid">…</b> · Leak check: <code id="leak">…</code></p>
+<p>T3N mode: <b id="mode">demo (no key in this static page)</b></p></div>
+<div class="card"><h3>How it works</h3><ol>
+<li>Customer PII is sealed in the owner's dataset on T3N.</li>
+<li>Agent signs with its own DID and sends placeholders, never values.</li>
+<li>T3N checks the delegation grant; the TEE contract fills values in-enclave.</li>
+<li>Request goes only to allowlisted APIs; agent gets just the response it needs.</li>
+<li>Every action lands in a tamper-evident log.</li></ol></div>
+<p><a style="color:#8ab4ff" href="https://github.com/ahoyyuhuy/sealedshop-agent">GitHub repo</a></p>
+<script>
+const msg="Order ORD-1: Ayam Kremes x2. Ship to {{customer.name}}, {{customer.address}}. Call {{customer.phone}} on arrival. Payment {{customer.payment_ref}}.";
+document.getElementById("msg").textContent=msg;
+document.getElementById("paid").textContent="yes (yes/no vault answer)";
+document.getElementById("leak").textContent="ship to {{customer.name}} {{customer.phone}}";
+fetch("/api/status").then(r=>r.json()).then(s=>{document.getElementById("mode").textContent=s.t3n+(s.tenantDid?" · "+s.tenantDid:"")}).catch(()=>{});
+</script></main></body></html>
