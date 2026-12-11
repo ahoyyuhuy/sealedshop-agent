@@ -12,6 +12,17 @@ placeholders inside the enclave after checking the owner's delegation grant.</p>
 <div class="card"><h3>What the agent sees</h3><code id="msg">loading…</code>
 <p>Paid? <b id="paid">…</b> · Leak check: <code id="leak">…</code></p>
 <p>T3N mode: <b id="mode">demo (no key in this static page)</b></p></div>
+<div class="card"><h3>Traction proof — T3N testnet (live run, 12 Dec 2026)</h3>
+<p><span class="badge">contract registered · agent invoked · credits consumed</span></p>
+<ul>
+<li>Credits consumed: <b>2,136.18</b> of 20,000 test credits (balance after run: <b>17,863.82</b>)</li>
+<li>Contract: <code>vault</code> v0.1.0 · contract_id <code>1279</code></li>
+<li>Tenant DID: <code>did:t3n:4c2b0b8e9686167fa77301d563c0baaaf48a8661</code></li>
+<li>Agent DID: <code>did:t3n:b4b7059b63f76ecbf0a84606786c4dcca3cd39db</code> (funded 5 credits, grant: <code>check</code> only)</li>
+<li>Agent invoke <code>check</code>: <b>success</b> — all 6 yes/no rules answered true, no raw PII returned</li>
+<li>Agent invoke <code>store</code>: <b>refused HTTP 403</b> — grant boundary enforced as designed</li>
+</ul>
+<p>Submission: <a style="color:#8ab4ff" href="https://dorahacks.io/build/54014">dorahacks.io/build/54014</a></p></div>
 <div class="card"><h3>How it works</h3><ol>
 <li>Customer PII is sealed in the owner's dataset on T3N.</li>
 <li>Agent signs with its own DID and sends placeholders, never values.</li>
